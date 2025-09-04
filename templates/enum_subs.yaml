@@ -1,0 +1,15 @@
+id: enum_subs
+name: "Enumeração de Subdomínios"
+output: "subdominios.txt"
+commands:
+
+ - 'python3 {{tools.crtsh_path}} -d {{domain}} | grep -E "^[a-zA-Z0-9.-]+\.{{domain}}$" | anew {{output_dir}}/subdominios.txt'
+ - '{{tools.subfinder_path}} -d {{domain}} -all -silent | anew {{output_dir}}/subdominios.txt'
+ - "curl -s 'https://viewdns.info/reversewhois/?q={{domain}}&t=1' | grep -oP '(?<=<td>)[^<]+' | grep -v '^[0-9]' | anew {{output_dir}}/subdominios.txt"
+ - "{{tools.assetfinder_path}} --subs-only {{domain}} | anew {{output_dir}}/subdominios.txt"
+ - '{{tools.github_subdomains_path}} -t {{api_keys.github_token}} -d {{domain}} -o {{output_dir}}/subdominios.txt'
+ - '{{tools.puredns_path}} bruteforce {{wordlists.perms}} --resolvers resolvers/resolvers.txt {{output_dir}}/subdominios.txt'
+ - "{{tools.dnsgen_path}} -f {{output_dir}}/subdominios.txt | sort -u | grep -v '^$' | anew {{output_dir}}/subdominios.txt"
+ - '{{tools.dnsx_path}} -l {{output_dir}}/subdominios.txt -silent | {{tools}} -w /dev/stdin -t 30 -timeout 5 -o {{output_dir}}/subdomain_takeover.txt'
+ - 'echo "[+] Total de subdomínios encontrados:" $(wc -l < {{output_dir}}/subdominios.txt)'
+

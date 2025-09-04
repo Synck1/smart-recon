@@ -1,0 +1,34 @@
+scope:
+  - example.com
+
+output_dir: "output"
+
+templates:
+  - "templates/enum_subs.yaml"
+  - "templates/filter_live.yaml"
+  - "templates/tokens.yaml"
+
+api_keys:
+  github_token: ''
+  shodan_token: "your_shodan_token_here"
+  censys_id: "your_censys_id_here"
+  censys_secret: "your_censys_secret_here"
+  virustotal_token: "your_virustotal_token_here"
+  securitytrails_token: "your_securitytrails_token_here"
+  binaryedge_token: "your_binaryedge_token_here"
+  passivetotal_token: "your_passivetotal_token_here"
+  zoomeye_token: "your_zoomeye_token_here"
+
+tools:
+  subfinder_path: "subfinder"
+  "assetfinder_path": "assetfinder"
+  dnsgen_path: "dnsgen"
+  crtsh_path: "tools/crtsh/crtsh.py"
+  puredns_path: "puredns"
+  github_subdomains_path: "github-subdomains"
+  dnsx_path: "dnsx"
+  can_i_takeover_path: "can_i_takeover"
+  httpx_path: "httpx"
+  
+wordlists:
+  perms: "wordlists/httparchive_subdomains_2025_07_27.txt"
